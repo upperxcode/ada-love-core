@@ -14,7 +14,7 @@ type MockStorage struct {
 func NewMockStorage() *MockStorage {
 	return &MockStorage{
 		greetings: []Greeting{
-			{Patterns: []string{"hello"}, Response: "Hello! How can I help?"},
+			{Patterns: "hello", Response: "Hello! How can I help?"},
 		},
 		messages: []Message{},
 	}

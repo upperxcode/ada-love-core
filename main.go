@@ -106,11 +106,10 @@ func NewSQLiteStorage(path string) (*SQLiteStorage, error) {
 
 	if count == 0 {
 		_, _ = db.Exec(`
-			INSERT INTO greetings (patterns, response) VALUES
-			('hello', 'Hello! How can I help you today?'),
-			('hi', 'Hi there! What can I do for you?'),
-			('hey', 'Hey! How may I assist you?')
-		`)
+				INSERT INTO greetings (patterns, response) VALUES
+				('hello,hi,hey,olá,oi', 'Hello! How can I help you today?'),
+				('bom dia,boa tarde,boa noite', 'Olá! Como posso ajudar você hoje?')
+			`)
 	}
 
 	return &SQLiteStorage{db: db}, nil

@@ -26,8 +26,8 @@ type LLMClient interface {
 
 // Greeting represents a static greeting response
 type Greeting struct {
-	Patterns []string `json:"patterns"`
-	Response string   `json:"response"`
+	Patterns string `json:"patterns"` // CSV format for SQLite compatibility
+	Response string `json:"response"`
 }
 
 // Message represents a chat message

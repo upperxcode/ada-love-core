@@ -120,8 +120,11 @@ func (o *Orchestrator) checkStaticRoutes(userInput string) (string, bool) {
 
 	normalized := strings.ToLower(strings.TrimSpace(userInput))
 	for _, g := range greetings {
-		for _, pattern := range g.Patterns {
-			if strings.Contains(normalized, strings.ToLower(pattern)) {
+		// Divide os padrões salvos por vírgula no banco
+		patterns := strings.Split(g.Patterns, ",")
+		for _, pattern := range patterns {
+			trimmedPattern := strings.ToLower(strings.TrimSpace(pattern))
+			if trimmedPattern != "" && strings.Contains(normalized, trimmedPattern) {
 				return g.Response, true
 			}
 		}
@@ -148,11 +151,11 @@ func (o *Orchestrator) generateWithLLM(ctx context.Context, prompt string) (stri
 	}
 
 	var response strings.Builder
+	// Consome todo o canal até que ele seja fechado pelo remetente, evitando vazamento de goroutines
 	for token := range tokens {
-		if token.Done {
-			break
+		if !token.Done {
+			response.WriteString(token.Token)
 		}
-		response.WriteString(token.Token)
 	}
 	return response.String(), nil
 }
